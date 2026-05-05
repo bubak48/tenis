@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Castle of Saltshaker</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img class="logo" src="assets/logo.jpg" alt="Castle of Saltshaker logo">
+        <div>
+          <p class="eyebrow">Úterý tenis</p>
+          <h1>Castle of Saltshaker</h1>
+        </div>
+      </div>
+      <div class="season-switch" aria-label="Výběr sezóny">
+        <button class="is-active" data-season="2026">2026</button>
+        <button data-season="2025">2025</button>
+        <button data-season="2024">2024</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="signup-layout">
+        <div class="panel schedule-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Další hry</p>
+              <h2>Přihlášení na zápas</h2>
+            </div>
+            <span id="matchCount" class="pill"></span>
+          </div>
+          <div id="scheduleList" class="schedule-list"></div>
+          <form id="newMatchForm" class="new-match-form">
+            <label>
+              Nový termín
+              <input id="newMatchDate" type="date">
+            </label>
+            <button type="submit">Přidat termín</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Vybraná hra</p>
+              <h2 id="selectedTitle">Vyber termín</h2>
+            </div>
+          </div>
+          <form id="signupForm" class="signup-form">
+            <label>
+              Jméno hráče
+              <input id="playerName" list="playersList" autocomplete="off" placeholder="např. Škoďák">
+            </label>
+            <datalist id="playersList"></datalist>
+            <button type="submit">Přihlásit / odhlásit</button>
+          </form>
+          <form id="newPlayerForm" class="new-player-form">
+            <label>
+              Nový hráč
+              <input id="newPlayerName" autocomplete="off" placeholder="Přidat jméno do seznamu">
+            </label>
+            <button type="submit">Přidat hráče</button>
+          </form>
+          <div id="selectedPlayers" class="player-grid"></div>
+          <form id="weeklyEntryForm" class="weekly-entry-form">
+            <div class="section-head compact-head">
+              <div>
+                <p class="eyebrow">Týdenní zápis</p>
+                <h2>Nové hodnoty</h2>
+              </div>
+              <span id="weeklyEntryStatus" class="pill subtle">neuloženo</span>
+            </div>
+            <label class="week-filter">
+              Zobrazit týden
+              <select id="weeklyEntrySelect"></select>
+            </label>
+            <div class="weekly-table-wrap">
+              <table class="weekly-table">
+                <thead>
+                  <tr>
+                    <th>Hráč</th>
+                    <th>Účast</th>
+                    <th>Esa</th>
+                    <th>Dvoj.</th>
+                    <th>Piva</th>
+                  </tr>
+                </thead>
+                <tbody id="weeklyEntryRows"></tbody>
+              </table>
+            </div>
+            <button type="submit">Uložit týden</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="insight-grid">
+        <div class="metric">
+          <span id="attendanceMetricLabel">Nejvyšší docházka</span>
+          <strong id="attendanceMetricName">-</strong>
+          <small id="attendanceMetricText">-</small>
+        </div>
+        <div class="metric">
+          <span id="acesMetricLabel">Nejvíc es</span>
+          <strong id="acesMetricName">-</strong>
+          <small id="acesMetricText">-</small>
+        </div>
+        <div class="metric">
+          <span id="beerMetricLabel">Piva</span>
+          <strong id="beerMetricName">-</strong>
+          <small id="beerMetricText">-</small>
+        </div>
+        <div class="metric">
+          <span id="faultMetricLabel">Dvojchyby</span>
+          <strong id="faultMetricName">-</strong>
+          <small id="faultMetricText">-</small>
+        </div>
+      </section>
+
+      <section class="charts">
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Docházka</p>
+              <h2 id="attendanceTitle">Sezóna 2026</h2>
+            </div>
+          </div>
+          <div id="attendanceChart" class="bar-chart"></div>
+        </div>
+
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Podání</p>
+              <h2>Esa vs. dvojchyby</h2>
+            </div>
+          </div>
+          <div id="serveChart" class="compare-chart"></div>
+        </div>
+
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Piva</p>
+              <h2 id="beerTitle">Konzumace</h2>
+            </div>
+          </div>
+          <div id="beerChart" class="bar-chart compact"></div>
+        </div>
+
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Historie</p>
+              <h2 id="seasonTitle">Souhrn vybrané sezóny</h2>
+            </div>
+          </div>
+          <div id="seasonChart" class="season-chart"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="historical-weeks.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

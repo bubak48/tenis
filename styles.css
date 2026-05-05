@@ -1,0 +1,514 @@
+:root {
+  --bg: #f5f7f4;
+  --ink: #17211b;
+  --muted: #607066;
+  --line: #d9e0da;
+  --panel: #ffffff;
+  --green: #1f7a4d;
+  --green-soft: #dceee5;
+  --clay: #b85c38;
+  --blue: #2c6f99;
+  --gold: #c7902d;
+  --shadow: 0 18px 45px rgba(31, 51, 40, .10);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: end;
+  padding: 34px clamp(18px, 4vw, 56px) 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.logo {
+  width: 96px;
+  height: 96px;
+  flex: 0 0 96px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 12px 28px rgba(20, 30, 24, .18);
+  object-fit: cover;
+  object-position: 50% 62%;
+  background: #fff;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: 1.02;
+  letter-spacing: 0;
+}
+
+h2 {
+  font-size: 20px;
+  letter-spacing: 0;
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+main {
+  width: min(1180px, calc(100% - 32px));
+  margin: 24px auto 56px;
+}
+
+.season-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  overflow: hidden;
+  min-width: 220px;
+}
+
+.season-switch button {
+  border: 0;
+  padding: 12px 16px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.season-switch .is-active {
+  background: var(--green);
+  color: #fff;
+}
+
+.signup-layout,
+.charts {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 18px;
+}
+
+.charts {
+  margin-top: 18px;
+}
+
+.panel,
+.metric {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.panel {
+  padding: 22px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 18px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.pill.subtle {
+  background: #eef2ef;
+  color: var(--muted);
+}
+
+.schedule-list {
+  display: grid;
+  gap: 10px;
+}
+
+.match-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 54px;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.match-row.is-selected {
+  border-color: var(--green);
+  box-shadow: inset 4px 0 0 var(--green);
+}
+
+.date-block strong {
+  display: block;
+  font-size: 15px;
+}
+
+.date-block span,
+.match-row small,
+.metric span,
+.metric small {
+  color: var(--muted);
+}
+
+.avatars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.avatar,
+.player-chip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #f8faf8;
+  padding: 6px 9px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.avatar,
+.player-chip {
+  border-color: var(--bar, var(--line));
+  box-shadow: inset 3px 0 0 var(--bar, transparent);
+}
+
+.count-badge {
+  justify-self: end;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green-soft);
+  color: var(--green);
+  font-weight: 900;
+}
+
+.signup-form,
+.new-player-form,
+.new-match-form,
+.weekly-entry-form {
+  display: grid;
+  gap: 12px;
+}
+
+.signup-form {
+  margin-bottom: 18px;
+}
+
+.new-player-form {
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  padding: 14px 0 18px;
+  margin-bottom: 16px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.new-match-form {
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.signup-form label,
+.new-match-form label,
+.new-player-form label {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.signup-form input,
+.new-match-form input,
+.new-player-form input {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--ink);
+}
+
+.signup-form button,
+.new-match-form button,
+.new-player-form button {
+  border: 0;
+  border-radius: 8px;
+  min-height: 46px;
+  background: var(--green);
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.new-player-form button {
+  padding: 0 16px;
+  background: var(--ink);
+}
+
+.new-match-form button {
+  padding: 0 16px;
+}
+
+.weekly-entry-form {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.compact-head {
+  margin-bottom: 6px;
+}
+
+.week-filter {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.week-filter select {
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 10px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.weekly-table-wrap {
+  overflow-x: auto;
+}
+
+.weekly-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 460px;
+}
+
+.weekly-table th,
+.weekly-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.weekly-table th {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.weekly-table input[type="number"] {
+  width: 64px;
+  min-height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 8px;
+}
+
+.weekly-table input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--green);
+}
+
+.weekly-entry-form button {
+  border: 0;
+  border-radius: 8px;
+  min-height: 44px;
+  background: var(--clay);
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.player-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.metric {
+  padding: 18px;
+}
+
+.metric strong {
+  display: block;
+  margin: 8px 0;
+  font-size: 24px;
+}
+
+.bar-chart,
+.compare-chart,
+.season-chart {
+  display: grid;
+  gap: 12px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 88px 1fr 58px;
+  gap: 12px;
+  align-items: center;
+  border-left: 4px solid var(--bar, transparent);
+  padding-left: 8px;
+}
+
+.bar-track {
+  height: 16px;
+  background: #ecf0ed;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  width: var(--w);
+  background: var(--bar, var(--green));
+  border-radius: inherit;
+}
+
+.compact .bar-fill {
+  background: var(--bar, var(--gold));
+}
+
+.compare-row {
+  display: grid;
+  grid-template-columns: 88px 1fr 58px 1fr 58px;
+  gap: 10px;
+  align-items: center;
+  border-left: 4px solid var(--ace-bar, transparent);
+  padding-left: 8px;
+}
+
+.compare-row .faults {
+  background: var(--fault-bar, var(--clay));
+}
+
+.compare-row .aces {
+  background: var(--ace-bar, var(--blue));
+}
+
+.empty-state {
+  padding: 18px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  background: #fafbf9;
+}
+
+.season-bars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  align-items: end;
+  min-height: 220px;
+}
+
+.season-bar {
+  display: grid;
+  align-content: end;
+  gap: 8px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.season-bar i {
+  display: block;
+  width: 100%;
+  height: var(--h);
+  min-height: 18px;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, var(--green), #84b79a);
+}
+
+@media (max-width: 900px) {
+  .topbar,
+  .signup-layout,
+  .charts,
+  .insight-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    display: grid;
+    align-items: stretch;
+  }
+
+  .brand,
+  .new-match-form,
+  .new-player-form {
+    grid-template-columns: 1fr;
+  }
+
+  .brand {
+    display: grid;
+  }
+
+  .match-row,
+  .compare-row {
+    grid-template-columns: 1fr;
+  }
+
+  .count-badge {
+    justify-self: start;
+  }
+}
